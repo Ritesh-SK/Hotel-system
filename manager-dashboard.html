@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager Dashboard - Grand Luxe Hotel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-hotel"></i><span class="brand">Grand Luxe</span>
+        <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-angles-left"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="manager-dashboard.html"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+          <li><a href="rooms.html"><i class="fas fa-bed"></i><span>Rooms</span></a></li>
+          <li><a href="reservations.html"><i class="fas fa-calendar-check"></i><span>Reservations</span></a></li>
+          <li><a href="checkin.html"><i class="fas fa-sign-in-alt"></i><span>Check-In</span></a></li>
+          <li><a href="checkout.html"><i class="fas fa-sign-out-alt"></i><span>Check-Out</span></a></li>
+          <li><a href="housekeeping-tasks.html"><i class="fas fa-broom"></i><span>Housekeeping</span></a></li>
+          <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i><span>Billing</span></a></li>
+          <li><a href="reports.html"><i class="fas fa-chart-bar"></i><span>Reports</span></a></li>
+          <li><a href="settings.html"><i class="fas fa-cog"></i><span>Settings</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer"><a href="#" id="navLogout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a></div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="main-content">
+      <header class="top-navbar">
+        <div class="navbar-left">
+          <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+          <h2>Manager Dashboard</h2>
+        </div>
+        <div class="navbar-right">
+          <a href="profile.html" class="navbar-user">
+            <img src="https://ui-avatars.com/api/?name=Manager&background=06B6D4&color=fff" alt="User">
+            <div class="navbar-user-info"><span id="navUserName">Manager</span><small id="navUserRole">Manager</small></div>
+          </a>
+        </div>
+      </header>
+      <main class="page-content">
+        <div class="page-header animate-fade-in-down">
+          <div><h1>Hotel Performance</h1><p>Monitor occupancy, revenue, and team activity.</p></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card animate-fade-in-up stagger-1">
+            <div class="stat-icon cyan"><i class="fas fa-percentage"></i></div>
+            <div class="stat-info"><h3 data-stat="occupancyRate" data-counter="0" data-suffix="%">0</h3><p>Occupancy Rate</p></div>
+          </div>
+          <div class="stat-card animate-fade-in-up stagger-2">
+            <div class="stat-icon green"><i class="fas fa-dollar-sign"></i></div>
+            <div class="stat-info"><h3 data-stat="totalRevenue" data-counter="0">$0</h3><p>Total Revenue</p></div>
+          </div>
+          <div class="stat-card animate-fade-in-up stagger-3">
+            <div class="stat-icon navy"><i class="fas fa-calendar-check"></i></div>
+            <div class="stat-info"><h3 data-stat="activeReservations" data-counter="0">0</h3><p>Active Bookings</p></div>
+          </div>
+          <div class="stat-card animate-fade-in-up stagger-4">
+            <div class="stat-icon orange"><i class="fas fa-bed"></i></div>
+            <div class="stat-info"><h3 data-stat="totalRooms" data-counter="0">0</h3><p>Total Rooms</p></div>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <div class="glass-card"><div class="card-header"><h3>Revenue Summary</h3></div><div class="chart-container"><canvas id="managerRevenueChart"></canvas></div></div>
+          <div class="glass-card"><div class="card-header"><h3>Booking Analytics</h3></div><div class="chart-container"><canvas id="bookingChart"></canvas></div></div>
+        </div>
+        <div class="glass-card animate-fade-in-up">
+          <div class="card-header"><h3>Employee Activity</h3></div>
+          <div class="activity-list" id="employeeActivity"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => DashboardManager.init('manager'));</script>
+</body>
+</html>

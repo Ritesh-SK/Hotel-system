@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Grand Luxe Hotel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><i class="fas fa-hotel"></i><span class="brand">Grand Luxe</span><button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-angles-left"></i></button></div>
+      <nav class="sidebar-nav"><ul>
+        <li><a href="admin-dashboard.html"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+        <li><a href="settings.html"><i class="fas fa-cog"></i><span>Settings</span></a></li>
+      </ul></nav>
+      <div class="sidebar-footer"><a href="#" id="navLogout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a></div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="main-content">
+      <header class="top-navbar">
+        <div class="navbar-left"><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button><h2>Profile</h2></div>
+        <div class="navbar-right"><a href="profile.html" class="navbar-user"><img src="https://ui-avatars.com/api/?name=User&background=06B6D4&color=fff" alt="User" id="profileAvatar"><div class="navbar-user-info"><span id="navUserName">User</span><small id="navUserRole">Staff</small></div></a></div>
+      </header>
+      <main class="page-content">
+        <div class="page-header animate-fade-in-down">
+          <div><h1>My Profile</h1><p>View and edit your account information.</p></div>
+        </div>
+        <div class="glass-card animate-fade-in-up">
+          <div class="profile-header">
+            <img src="https://ui-avatars.com/api/?name=User&background=06B6D4&color=fff&size=128" alt="Profile" class="profile-avatar" id="profileImage">
+            <div class="profile-info">
+              <span class="role-badge" id="profileRole">Staff</span>
+              <h2 id="profileName">User Name</h2>
+              <p style="color:var(--text-secondary)" id="profileEmail">user@grandluxehotel.com</p>
+            </div>
+          </div>
+          <form id="profileForm" class="dashboard-form">
+            <div class="form-grid">
+              <div class="form-group"><label for="editName">Full Name</label><input type="text" id="editName" class="form-control" required></div>
+              <div class="form-group"><label for="editEmail">Email</label><input type="email" id="editEmail" class="form-control" required></div>
+              <div class="form-group"><label for="editPhone">Phone</label><input type="tel" id="editPhone" class="form-control" placeholder="555-0100"></div>
+              <div class="form-group"><label for="editDepartment">Department</label><input type="text" id="editDepartment" class="form-control" readonly></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:1rem"><i class="fas fa-save"></i> Save Changes</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = HotelApp.getUser();
+      if (user) {
+        document.getElementById('editName').value = user.username;
+        document.getElementById('editEmail').value = user.email;
+        document.getElementById('editDepartment').value = user.roleName;
+        const avatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.username)}&background=06B6D4&color=fff&size=128`;
+        document.getElementById('profileImage').src = avatar;
+      }
+      document.getElementById('profileForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (user) {
+          user.username = document.getElementById('editName').value;
+          user.email = document.getElementById('editEmail').value;
+          const storage = localStorage.getItem('hotelUser') ? localStorage : sessionStorage;
+          storage.setItem('hotelUser', JSON.stringify(user));
+          document.getElementById('profileName').textContent = user.username;
+          document.getElementById('profileEmail').textContent = user.email;
+          document.getElementById('navUserName').textContent = user.username;
+        }
+        HotelApp.showToast('Profile updated successfully!', 'success');
+      });
+    });
+  </script>
+</body>
+</html>

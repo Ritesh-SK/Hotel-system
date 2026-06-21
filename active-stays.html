@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active Stays - Grand Luxe Hotel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><i class="fas fa-hotel"></i><span class="brand">Grand Luxe</span><button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-angles-left"></i></button></div>
+      <nav class="sidebar-nav"><ul>
+        <li><a href="frontdesk-dashboard.html"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+        <li><a href="reservations.html"><i class="fas fa-calendar-check"></i><span>Reservations</span></a></li>
+        <li><a href="checkin.html"><i class="fas fa-sign-in-alt"></i><span>Check-In</span></a></li>
+        <li><a href="checkout.html"><i class="fas fa-sign-out-alt"></i><span>Check-Out</span></a></li>
+        <li><a href="active-stays.html"><i class="fas fa-users"></i><span>Active Stays</span></a></li>
+      </ul></nav>
+      <div class="sidebar-footer"><a href="#" id="navLogout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a></div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="main-content">
+      <header class="top-navbar">
+        <div class="navbar-left"><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button><h2>Active Stays</h2></div>
+        <div class="navbar-right"><a href="profile.html" class="navbar-user"><img src="https://ui-avatars.com/api/?name=User&background=06B6D4&color=fff" alt="User"><div class="navbar-user-info"><span id="navUserName">User</span><small id="navUserRole">Staff</small></div></a></div>
+      </header>
+      <main class="page-content">
+        <div class="page-header animate-fade-in-down">
+          <div><div class="breadcrumb"><a href="frontdesk-dashboard.html">Dashboard</a> / Active Stays</div><h1>Active Guest Stays</h1><p>Currently checked-in guests at the hotel.</p></div>
+          <a href="checkin.html" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Check-In Guest</a>
+        </div>
+        <div class="glass-card animate-fade-in-up"><div class="table-wrapper" id="activeStaysTable"></div></div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/reservations.js"></script>
+</body>
+</html>

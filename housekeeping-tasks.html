@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Housekeeping Tasks - Grand Luxe Hotel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><i class="fas fa-hotel"></i><span class="brand">Grand Luxe</span><button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-angles-left"></i></button></div>
+      <nav class="sidebar-nav"><ul>
+        <li><a href="housekeeping-dashboard.html"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+        <li><a href="housekeeping-tasks.html"><i class="fas fa-broom"></i><span>Housekeeping</span></a></li>
+        <li><a href="rooms.html"><i class="fas fa-bed"></i><span>Rooms</span></a></li>
+      </ul></nav>
+      <div class="sidebar-footer"><a href="#" id="navLogout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a></div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="main-content">
+      <header class="top-navbar">
+        <div class="navbar-left"><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button><h2>Housekeeping Tasks</h2></div>
+        <div class="navbar-right"><a href="profile.html" class="navbar-user"><img src="https://ui-avatars.com/api/?name=HK&background=06B6D4&color=fff" alt="User"><div class="navbar-user-info"><span id="navUserName">User</span><small id="navUserRole">Housekeeping</small></div></a></div>
+      </header>
+      <main class="page-content">
+        <div class="page-header animate-fade-in-down">
+          <div><div class="breadcrumb"><a href="housekeeping-dashboard.html">Dashboard</a> / Tasks</div><h1>Housekeeping Tasks</h1><p>Drag and drop tasks to update their status.</p></div>
+        </div>
+        <div class="kanban-board animate-fade-in-up">
+          <div class="kanban-column" data-status="pending">
+            <h3><i class="fas fa-clock" style="color:var(--warning)"></i> Pending <span class="count" data-kanban-count="pending">0</span></h3>
+            <div id="kanban-pending"></div>
+          </div>
+          <div class="kanban-column" data-status="in-progress">
+            <h3><i class="fas fa-spinner" style="color:var(--accent)"></i> In Progress <span class="count" data-kanban-count="in-progress">0</span></h3>
+            <div id="kanban-in-progress"></div>
+          </div>
+          <div class="kanban-column" data-status="completed">
+            <h3><i class="fas fa-check-circle" style="color:var(--success)"></i> Completed <span class="count" data-kanban-count="completed">0</span></h3>
+            <div id="kanban-completed"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/reservations.js"></script>
+</body>
+</html>

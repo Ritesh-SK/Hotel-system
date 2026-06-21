@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - Grand Luxe Hotel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><i class="fas fa-hotel"></i><span class="brand">Grand Luxe</span><button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-angles-left"></i></button></div>
+      <nav class="sidebar-nav"><ul>
+        <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i><span>Billing</span></a></li>
+        <li><a href="admin-dashboard.html"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+      </ul></nav>
+      <div class="sidebar-footer"><a href="#" id="navLogout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a></div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="main-content">
+      <header class="top-navbar">
+        <div class="navbar-left"><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button><h2>Payment</h2></div>
+        <div class="navbar-right"><a href="profile.html" class="navbar-user"><img src="https://ui-avatars.com/api/?name=User&background=06B6D4&color=fff" alt="User"><div class="navbar-user-info"><span id="navUserName">User</span><small id="navUserRole">Staff</small></div></a></div>
+      </header>
+      <main class="page-content">
+        <div class="page-header animate-fade-in-down">
+          <div><div class="breadcrumb"><a href="billing.html">Billing</a> / Payment</div><h1>Process Payment</h1></div>
+        </div>
+        <div id="paymentContent"></div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/billing.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Luxe Hotel - Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-bg"></div>
+    <div class="login-container animate-fade-in-up">
+      <div class="login-card">
+        <div class="login-logo">
+          <i class="fas fa-hotel"></i>
+          <h1>Grand Luxe Hotel</h1>
+          <p>Reservation & Guest Management System</p>
+        </div>
+
+        <p style="color:rgba(255,255,255,0.8);font-size:0.875rem;margin-bottom:0.75rem;text-align:center">Select Your Role</p>
+        <div class="role-cards">
+          <div class="role-card" data-role="admin">
+            <i class="fas fa-user-shield"></i>
+            <span>Admin</span>
+          </div>
+          <div class="role-card" data-role="manager">
+            <i class="fas fa-user-tie"></i>
+            <span>Manager</span>
+          </div>
+          <div class="role-card" data-role="frontdesk">
+            <i class="fas fa-concierge-bell"></i>
+            <span>Front Desk</span>
+          </div>
+          <div class="role-card" data-role="housekeeping">
+            <i class="fas fa-broom"></i>
+            <span>Housekeeping</span>
+          </div>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" class="form-control" placeholder="Enter your username" required>
+            <span class="form-error">Username is required</span>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+            <span class="form-error">Password is required</span>
+          </div>
+          <div class="form-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe"> Remember Me
+            </label>
+            <a href="#" class="forgot-link">Forgot Password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
